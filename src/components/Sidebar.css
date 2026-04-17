@@ -1,0 +1,83 @@
+.sidebar-overlay {
+  position: absolute; /* Kept absolute so it stays INSIDE the phone #root */
+  top: 0; left: 0; right: 0; bottom: 0;
+  height: 100vh; /* matches #root */
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+  z-index: 1500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  border-radius: inherit;
+}
+
+.sidebar-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar {
+  position: absolute; /* Bounds it to #root */
+  top: 0;
+  left: -200px; /* Hide offscreen to the left initially */
+  width: 180px; /* Tiny width */
+  height: 100vh;
+  background: rgba(40, 15, 75, 0.85); /* Richer frosted glass tint */
+  backdrop-filter: blur(15px);
+  z-index: 2000;
+  transition: left 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.25);
+  display: flex;
+  flex-direction: column;
+  padding: 30px 15px; /* Tighter padding */
+  border-radius: 0 24px 24px 0; /* Add radius to the right side */
+  box-shadow: 10px 0 30px rgba(0,0,0,0.5); /* Shadow extends right */
+  border: none;
+  border-right: 1px solid var(--card-border);
+}
+
+.sidebar.open {
+  left: 0; /* Slide in from left */
+}
+
+.sidebar-header {
+  margin-bottom: 30px;
+}
+
+.sidebar-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.close-icon {
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: color 0.3s;
+}
+
+.close-icon:hover {
+  color: var(--accent-yellow);
+}
+
+.sidebar-links {
+  gap: 20px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  color: var(--text-secondary);
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  transform: translateX(10px);
+}
